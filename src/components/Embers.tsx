@@ -17,7 +17,11 @@ interface Ember {
 export default function Embers({ intensity }: { intensity: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const intensityRef = useRef(intensity);
-  intensityRef.current = intensity;
+
+  // The animation loop reads the latest value without restarting.
+  useEffect(() => {
+    intensityRef.current = intensity;
+  }, [intensity]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
